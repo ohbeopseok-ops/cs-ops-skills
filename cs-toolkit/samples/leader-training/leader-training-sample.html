@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>리더 교육자료 시안 — 코칭 리더십</title>
+<style>
+/* JOYLAB 토큰 */
+:root{
+  --bg:#FAFAF7; --ink:#1F2421; --sub:#5E655F; --line:#E4E2D8;
+  --amber:#C17F24; --amber-soft:#F3E6CF; --teal:#2D7D6F; --teal-soft:#D9ECE7;
+  --card:#FFFFFF;
+  --font:"Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","WenQuanYi Zen Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d7cc;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+/* 슬라이드: 1280x720 고정 (PPT 영역 기준) */
+.slide{width:1280px;height:720px;margin:0 auto 24px;background:var(--bg);position:relative;overflow:hidden;padding:64px 80px}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:60px;line-height:1.18;font-weight:800;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.28;font-weight:800;letter-spacing:-.015em;max-width:1000px}
+h2 em{font-style:normal;color:var(--amber)}
+.lead{font-size:20px;line-height:1.6;color:var(--sub);margin-top:16px;max-width:880px}
+.foot{position:absolute;left:80px;right:80px;bottom:28px;display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--amber),var(--teal))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--amber-soft);color:#8A5710}
+.tag.t{background:var(--teal-soft);color:#1E5A4F}
+.note{font-size:13px;color:var(--sub)}
+
+/* 1 cover */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover h1 span{color:var(--amber)}
+.cover .meta{margin-top:40px;display:flex;gap:12px}
+.cover .circle{position:absolute;right:-120px;bottom:-140px;width:520px;height:520px;border-radius:50%;background:var(--teal-soft)}
+.cover .circle2{position:absolute;right:120px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--amber-soft)}
+
+/* 2 goals */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.goals .n{font-size:44px;font-weight:800;color:var(--amber);line-height:1}
+.goals h3{font-size:22px;margin:14px 0 8px}
+.goals p{font-size:17px;line-height:1.6;color:var(--sub)}
+
+/* 3 compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.cmp .card{min-height:400px}
+.cmp h3{font-size:24px;margin:12px 0 18px}
+.cmp li{list-style:none;font-size:19px;line-height:1.55;padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.cmp li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+.cmp .to li::before{background:var(--teal)}
+.cmp .to{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+
+/* 4 process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:30px;height:3px;background:var(--line)}
+.step{text-align:center;padding:0 12px;position:relative}
+.step .dot{width:60px;height:60px;border-radius:50%;margin:0 auto 18px;background:var(--teal);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;border:5px solid var(--bg)}
+.step:nth-child(odd) .dot{background:var(--amber)}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{font-size:16px;line-height:1.55;color:var(--sub)}
+.step .q{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.5}
+
+/* 5 practice */
+.prac{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:48px}
+.prac .card{padding:34px 34px}
+.bad{border-left:6px solid #B5543A}
+.good{border-left:6px solid var(--teal)}
+.prac h3{font-size:18px;margin-bottom:10px}
+.prac blockquote{font-size:23px;line-height:1.6}
+.star{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.star div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--sub)}
+.star b{display:block;color:var(--teal);font-size:18px;margin-bottom:2px}
+
+/* 6 number */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:70px}
+.big .num{font-size:150px;font-weight:800;line-height:1;color:var(--amber);letter-spacing:-.04em}
+.big .num small{font-size:48px;color:var(--ink);margin-left:6px}
+.big .cap{font-size:20px;line-height:1.6;color:var(--sub);margin-top:10px}
+.kpis{display:grid;gap:14px}
+.kpis .row{display:flex;justify-content:space-between;align-items:center}
+.kpis .row b{font-size:26px;color:var(--teal)}
+.kpis .row span{font-size:17px}
+
+/* 7 action */
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.act .card{padding:34px 30px;min-height:240px}
+.act .card h3{font-size:20px;margin:12px 0 8px}
+.act .card p{font-size:17px;line-height:1.6;color:var(--sub)}
+.act .when{font-size:34px;font-weight:800;color:var(--amber)}
+.cta{margin-top:44px;font-size:30px;font-weight:800}
+.cta em{font-style:normal;color:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="slide cover" id="s1">
+  <div class="bar"></div><div class="circle"></div><div class="circle2"></div>
+  <div class="kicker">CS 리더 교육 · 시안</div>
+  <h1>지시하는 리더에서<br><span>성장시키는 리더</span>로</h1>
+  <p class="lead">상담품질·KPI를 팀의 행동 변화로 연결하는 1:1 코칭 4단계</p>
+  <div class="meta"><span class="tag">교육 시간 120분</span><span class="tag t">대상: 팀장·파트리더</span></div>
+</section>
+
+<!-- 2. 학습목표 -->
+<section class="slide" id="s2">
+  <div class="bar"></div>
+  <div class="kicker">학습 목표</div>
+  <h2>오늘 끝나면, 리더는 <em>세 가지</em>를 할 수 있습니다</h2>
+  <div class="goals">
+    <div class="card"><div class="n">01</div><h3>진단한다</h3><p>상담 데이터에서 코칭이 필요한 행동 한 가지를 고른다.</p></div>
+    <div class="card"><div class="n">02</div><h3>대화한다</h3><p>평가가 아닌 질문으로 상담사 스스로 개선점을 말하게 한다.</p></div>
+    <div class="card"><div class="n">03</div><h3>이어간다</h3><p>2주 단위 실행 약속을 정하고, 약속을 기준으로 다시 점검한다.</p></div>
+  </div>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3. 역할 변화 -->
+<section class="slide" id="s3">
+  <div class="bar"></div>
+  <div class="kicker">리더 역할의 변화</div>
+  <h2>점수를 전하는 리더에서 <em>행동을 바꾸는</em> 리더로</h2>
+  <div class="cmp">
+    <div class="card"><span class="tag">AS-IS</span><h3>평가·지시형</h3>
+      <ul><li>점수와 미흡 항목을 전달한다</li><li>정답을 알려주고 따르게 한다</li><li>문제 발생 후에 면담한다</li></ul></div>
+    <div class="card to"><span class="tag t">TO-BE</span><h3>코칭·성장형</h3>
+      <ul><li>데이터로 사실만 공유한다</li><li>질문으로 상담사가 답을 찾게 한다</li><li>약속을 정하고 주기적으로 점검한다</li></ul></div>
+  </div>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4. 프로세스 -->
+<section class="slide" id="s4">
+  <div class="bar"></div>
+  <div class="kicker">코칭 프로세스</div>
+  <h2>1:1 코칭은 <em>4단계</em>, 15분이면 충분합니다</h2>
+  <div class="steps">
+    <div class="step"><div class="dot">1</div><h3>사실 공유</h3><p>통화 사례와 수치로 현재 상태를 함께 본다.</p><div class="q">“이 통화에서 어떤 점이 눈에 띄세요?”</div></div>
+    <div class="step"><div class="dot">2</div><h3>원인 탐색</h3><p>행동의 이유를 상담사 입으로 듣는다.</p><div class="q">“그 순간 어떤 생각이 드셨어요?”</div></div>
+    <div class="step"><div class="dot">3</div><h3>대안 도출</h3><p>다른 선택지를 스스로 만들게 한다.</p><div class="q">“다음엔 어떻게 해보면 좋을까요?”</div></div>
+    <div class="step"><div class="dot">4</div><h3>약속 · 점검</h3><p>2주 안에 할 행동 하나를 정한다.</p><div class="q">“언제, 무엇을 해보실래요?”</div></div>
+  </div>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5. 실습 -->
+<section class="slide" id="s5">
+  <div class="bar"></div>
+  <div class="kicker">실습 · 피드백 문장</div>
+  <h2>같은 상황, <em>다른 한 문장</em>이 행동을 바꿉니다</h2>
+  <div class="prac">
+    <div>
+      <div class="card bad"><h3>✕ 평가형</h3><blockquote>“공감 표현이 부족해요. 더 신경 쓰세요.”</blockquote></div>
+      <div class="card good" style="margin-top:18px"><h3>○ 코칭형</h3><blockquote>“고객이 요금 얘기를 꺼낸 직후 바로 안내로 넘어갔어요. 그때 어떤 생각이셨어요?”</blockquote></div>
+    </div>
+    <div class="card"><span class="tag t">피드백 구조 · STAR</span>
+      <div class="star">
+        <div><b>S</b>상황</div><div><b>T</b>과제</div><div><b>A</b>행동</div><div><b>R</b>결과</div>
+      </div>
+      <p class="note" style="margin-top:18px;line-height:1.6">조별 실습 15분 — 실제 통화 1건을 골라 STAR 순서로 첫 문장을 써 봅니다. (사례는 교육 당일 배포)</p></div>
+  </div>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6. 숫자 -->
+<section class="slide" id="s6">
+  <div class="bar"></div>
+  <div class="kicker">코칭 효과 측정</div>
+  <h2>코칭은 <em>숫자</em>로 닫습니다</h2>
+  <div class="big">
+    <div><div class="num">00<small>%</small></div><p class="cap">2주 실행 약속 이행률 — 시안용 자리표시값<br>※ 실제 수치는 센터 데이터로 교체</p></div>
+    <div class="card kpis">
+      <div class="row"><span>코칭 실시율</span><b>목표 100%</b></div>
+      <div class="row"><span>약속 이행률</span><b>측정</b></div>
+      <div class="row"><span>항목별 점수 변화</span><b>전·후 비교</b></div>
+      <div class="row"><span>T-NPS 연계</span><b>월 단위 추적</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7. 실행 -->
+<section class="slide" id="s7">
+  <div class="bar"></div>
+  <div class="kicker">실행 계획</div>
+  <h2>내일부터 <em>한 명</em>, 이번 주 <em>한 번</em></h2>
+  <div class="act">
+    <div class="card"><div class="when">D+1</div><h3>대상 선정</h3><p>코칭할 상담사 1명과 행동 1가지를 고릅니다.</p></div>
+    <div class="card"><div class="when">D+7</div><h3>첫 1:1 실시</h3><p>4단계 15분 대화를 하고 약속을 기록합니다.</p></div>
+    <div class="card"><div class="when">D+21</div><h3>재점검</h3><p>약속 이행과 점수 변화를 확인하고 다음 주제를 정합니다.</p></div>
+  </div>
+  <p class="cta">오늘 배운 것을 <em>선택하고, 시작하십시오.</em></p>
+  <div class="foot"><span>JOYLAB · CS 리더 교육 시안</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>
